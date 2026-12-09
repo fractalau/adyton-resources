@@ -42,6 +42,31 @@ export type Database = {
         }
         Relationships: []
       }
+      press_releases: {
+        Row: {
+          excerpt: string
+          link: string
+          newsfile_id: number
+          pub_date: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          excerpt?: string
+          link: string
+          newsfile_id: number
+          pub_date: string
+          title: string
+        }
+        Update: {
+          excerpt?: string
+          link?: string
+          newsfile_id?: number
+          pub_date?: string
+          title?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

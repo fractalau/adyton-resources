@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import TagChip from "@/components/TagChip";
+import { paginateReleases } from "@/lib/news-pagination";
 
 type Category = "News" | "Feni Island" | "Fergusson Island";
 
@@ -261,9 +262,10 @@ import projectHeaderBg from "@/assets/project-header-bg.jpg";
 
 const PER_PAGE = 9;
 
-const fetchRss = async () => {
+const fetchRss = async (): Promise<{ title: string; date: string; excerpt: string; tags: string[]; sourceUrl: string }[]> => {
   const { data, error } = await supabase.functions.invoke("fetch-rss");
   if (error) throw error;
+  if (!Array.isArray(data?.items)) throw new Error("Invalid press release archive response");
   return (data.items ?? []).map((item: any) => ({
     title: item.title,
     date:
@@ -316,6 +318,7 @@ const News = () => {
     queryKey: ["rss-news-all"],
     queryFn: fetchRss,
     staleTime: 1000 * 60 * 15,
+    refetchInterval: 1000 * 60 * 15,
   });
 
   const { data: announcements = [], isLoading: isLoadingAnnouncements } = useQuery({
@@ -324,15 +327,14 @@ const News = () => {
     staleTime: 1000 * 60 * 15,
   });
 
-  const totalPages = Math.ceil(newsItems.length / PER_PAGE);
-  const paged = newsItems.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+  const { totalPages, page: currentPage, items: paged } = paginateReleases(newsItems, page);
 
   const announcementsTotalPages = Math.ceil(announcements.length / PER_PAGE);
   const pagedAnnouncements = announcements.slice((announcementsPage - 1) * PER_PAGE, announcementsPage * PER_PAGE);
 
   const goTo = (p: number) => {
-    setPage(p);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    setPage(Math.min(Math.max(1, p), totalPages));
+    document.getElementById("press-release-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const goToAnnouncements = (p: number) => {
@@ -366,7 +368,7 @@ const News = () => {
               authoritative source.
             </p>
             <p className="text-sm text-foreground/40 mt-2 font-mono">
-              {newsItems.length} press releases · {ANNOUNCEMENTS.length} announcements
+              {newsItems.length} press releases in the past two years · {ANNOUNCEMENTS.length} announcements
             </p>
           </div>
         </section>
@@ -394,22 +396,21 @@ const News = () => {
               </div>
             ) : (
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {paged.map((n, i) => (
-                  <NewsCard key={`${page}-${i}`} {...n} />
+                {paged.map((n) => (
+                  <NewsCard key={n.sourceUrl} {...n} />
                 ))}
               </div>
             )}
 
             {/* Pagination */}
             {totalPages > 1 && (
-              <nav aria-label="Pagination" className="flex items-center justify-center gap-2 mt-12">
+              <nav aria-label="Press release pagination" className="flex flex-wrap items-center justify-center gap-1 sm:gap-2 mt-12 text-primary">
                 <Button
                   variant="ghost"
                   size="icon"
-                  onClick={() => goTo(page - 1)}
-                  disabled={page === 1}
-                  className="h-9 w-9"
-                  style={{ color: "hsl(var(--text-dark))" }}
+                  onClick={() => goTo(currentPage - 1)}
+                  disabled={currentPage === 1}
+                  className="h-8 w-8 sm:h-9 sm:w-9"
                   aria-label="Previous page"
                 >
                   <ChevronLeft className="h-4 w-4" />
@@ -418,13 +419,12 @@ const News = () => {
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
                   <Button
                     key={p}
-                    variant={p === page ? "gold" : "ghost"}
+                    variant={p === currentPage ? "gold" : "ghost"}
                     size="sm"
                     onClick={() => goTo(p)}
-                    className="h-9 w-9 p-0 font-mono text-sm"
-                    style={p !== page ? { color: "hsl(var(--text-dark))" } : undefined}
+                    className="h-8 w-8 sm:h-9 sm:w-9 p-0 font-mono text-sm"
                     aria-label={`Page ${p}`}
-                    aria-current={p === page ? "page" : undefined}
+                    aria-current={p === currentPage ? "page" : undefined}
                   >
                     {p}
                   </Button>
@@ -433,10 +433,9 @@ const News = () => {
                 <Button
                   variant="ghost"
                   size="icon"
-                  onClick={() => goTo(page + 1)}
-                  disabled={page === totalPages}
-                  className="h-9 w-9"
-                  style={{ color: "hsl(var(--text-dark))" }}
+                  onClick={() => goTo(currentPage + 1)}
+                  disabled={currentPage === totalPages}
+                  className="h-8 w-8 sm:h-9 sm:w-9"
                   aria-label="Next page"
                 >
                   <ChevronRight className="h-4 w-4" />
