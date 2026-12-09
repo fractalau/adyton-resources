@@ -2,15 +2,15 @@
   "tickers": [
     {
       "label": "Gold",
-      "value": "$3,783.60",
-      "change": "-0.0%",
-      "up": false,
+      "value": "$3,798.10",
+      "change": "+0.0%",
+      "up": true,
       "icon": "🟡"
     },
     {
       "label": "Copper",
-      "value": "$5.58",
-      "change": "+2.0%",
+      "value": "$5.64",
+      "change": "+2.5%",
       "up": true,
       "icon": "🟠"
     },
@@ -33,6 +33,6 @@
       "up": true
     }
   ],
-  "fetchedAt": "2026-12-08T22:40:19.221Z",
-  "date": "Dec 8, 2026"
+  "fetchedAt": "2026-12-09T08:05:29.698Z",
+  "date": "Dec 9, 2026"
 }
