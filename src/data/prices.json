@@ -2,22 +2,22 @@
   "tickers": [
     {
       "label": "Gold",
-      "value": "$3,706.10",
-      "change": "+1.8%",
+      "value": "$3,717.20",
+      "change": "+2.2%",
       "up": true,
       "icon": "🟡"
     },
     {
       "label": "Copper",
-      "value": "$5.48",
-      "change": "+4.8%",
+      "value": "$5.49",
+      "change": "+5.1%",
       "up": true,
       "icon": "🟠"
     },
     {
       "label": "TSXV: ADY",
-      "value": "C$0.325",
-      "change": "+0.0%",
+      "value": "C$0.330",
+      "change": "+1.5%",
       "up": true
     },
     {
@@ -33,6 +33,6 @@
       "up": true
     }
   ],
-  "fetchedAt": "2026-12-17T17:21:47.504Z",
+  "fetchedAt": "2026-12-17T23:11:41.950Z",
   "date": "Dec 17, 2026"
 }
