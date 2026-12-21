@@ -15,6 +15,13 @@
       "when": 1796801008615,
       "tag": "0001_schedule_press_release_archive_refresh",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797813384158,
+      "tag": "0002_close_contact_submissions_inserts",
+      "breakpoints": true
     }
   ]
 }
