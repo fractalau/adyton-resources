@@ -1,13 +1,9 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { archiveCutoff, parseNewsFeed, selectArchive } from "./feed.ts";
+import { saveNewReleases } from "./persistence.ts";
 import historicalReleases from "./archive.json" with { type: "json" };
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
-};
 
 const FEED_URL = "https://feeds.newsfilecorp.com/company/7416";
 let historySeeded = false;
@@ -32,9 +28,7 @@ serve(async (req) => {
     const database = createClient(url, key, { auth: { persistSession: false } });
 
     if (!historySeeded) {
-      const { error } = await database.from("press_releases")
-        .upsert(historicalReleases, { onConflict: "newsfile_id", ignoreDuplicates: true });
-      if (error) throw error;
+      await saveNewReleases(database, historicalReleases);
       historySeeded = true;
     }
 
@@ -45,9 +39,7 @@ serve(async (req) => {
       pub_date: new Date(item.pubDate).toISOString(),
       excerpt: item.excerpt,
     }));
-    const { error: saveError } = await database.from("press_releases")
-      .upsert(releases, { onConflict: "newsfile_id" });
-    if (saveError) throw saveError;
+    await saveNewReleases(database, releases);
 
     const now = new Date();
     const { data: archive, error: archiveError } = await database.from("press_releases")
