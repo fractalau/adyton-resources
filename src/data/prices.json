@@ -2,23 +2,23 @@
   "tickers": [
     {
       "label": "Gold",
-      "value": "$3,554.80",
-      "change": "-0.3%",
+      "value": "$3,528.60",
+      "change": "-1.0%",
       "up": false,
       "icon": "🟡"
     },
     {
       "label": "Copper",
-      "value": "$5.50",
-      "change": "+2.3%",
+      "value": "$5.48",
+      "change": "+1.8%",
       "up": true,
       "icon": "🟠"
     },
     {
       "label": "TSXV: ADY",
-      "value": "C$0.310",
-      "change": "+1.6%",
-      "up": true
+      "value": "C$0.300",
+      "change": "-1.6%",
+      "up": false
     },
     {
       "label": "OTC: ADYRF",
@@ -33,6 +33,6 @@
       "up": true
     }
   ],
-  "fetchedAt": "2026-12-30T11:22:38.636Z",
+  "fetchedAt": "2026-12-30T18:46:11.887Z",
   "date": "Dec 30, 2026"
 }
