@@ -22,8 +22,8 @@
     },
     {
       "label": "OTC: ADYRF",
-      "value": "$0.20",
-      "change": "-9.0%",
+      "value": "$0.17",
+      "change": "-22.4%",
       "up": false
     },
     {
@@ -33,6 +33,6 @@
       "up": true
     }
   ],
-  "fetchedAt": "2027-01-01T00:59:04.583Z",
+  "fetchedAt": "2027-01-01T11:54:58.008Z",
   "date": "Jan 1, 2027"
 }
